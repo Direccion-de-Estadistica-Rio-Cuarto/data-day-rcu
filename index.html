@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gestionar con Datos · Río Cuarto 2026</title>
-  <meta name="description" content="Gestionar con Datos, Río Cuarto 2026: Jornada Provincial de Transparencia y Gestión Basada en Evidencia. 3 de diciembre en el Polo Científico Tecnológico de Río Cuarto.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon/favicon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <meta name="description" content="Gestionar con Datos, Río Cuarto 2026: Jornada Provincial de Transparencia y Gestión Basada en Evidencia. 3 de diciembre en el Polo Científico Tecnológico de Río Cuarto.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -264,6 +264,10 @@
     .tag--pending { background: #fff3df; color: #a35a00; }
     .slot .speakers { list-style: none; margin-top: 8px; padding-left: 0; display: grid; gap: 2px; color: var(--muted); font-size: .95rem; }
     .slot .speakers strong { color: var(--text); font-weight: 600; }
+    /* Bloques con más de una exposición */
+    .slot .talk + .talk { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .slot .talk h4 { font-family: "Panton", system-ui, sans-serif; text-transform: uppercase; font-weight: 600; font-size: .95rem; line-height: 1.25; color: var(--text); margin-bottom: 4px; }
+    .slot .talk h4 small { display: block; font-weight: 400; font-size: .85em; margin-top: 2px; color: var(--muted); }
     .tag { display: inline-block; font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: #e7f0fc; color: var(--blue); margin-left: 8px; vertical-align: middle; }
 
     /* Expositores */
@@ -307,7 +311,7 @@
     @keyframes reel-progress { to { transform: scaleX(1); } }
     /* Sin animaciones: los tres logos quedan fijos, uno al lado del otro */
     @media (prefers-reduced-motion: reduce) {
-      .logo-reel { display: flex; gap: 14px; justify-content: center; align-items: center; }
+      .logo-reel { display: flex; flex-wrap: wrap; height: auto; min-height: 104px; gap: 14px; justify-content: center; align-items: center; }
       .logo-reel::before { display: none; }
       .logo-reel img { position: static; opacity: 1; transform: none; filter: none; max-height: 54px; max-width: 30%; transition: none; }
       .logo-reel-dots { display: none; }
@@ -500,17 +504,29 @@
           <p>Cómo Luján de Cuyo conecta su Plan de Gestión 2023–2027 con metas públicas y seguimiento, gobernanza de datos e inteligencia artificial aplicada al mantenimiento urbano.</p>
           <p class="by">Municipalidad de Luján de Cuyo</p>
           <ul class="speakers"><li><strong>Esteban Allasino</strong> · Intendente de Luján de Cuyo</li></ul></div></div>
-        <div class="slot"><time>10:30</time><div><h3>Bloque 2 <span class="tag">30 min</span></h3>
+        <div class="slot"><time>10:30</time><div><h3>Bloque 2: «De la construcción del dato a la demarcación de un problema» <span class="tag">30 min</span></h3>
+          <p>No hay datos sin preguntas: todo dato es una construcción. Transparencia y privacidad ante los datos transaccionales y la inteligencia artificial, y la experiencia formativa de la UNRC con la Diplomatura Superior en Tópicos de Ciencia de Datos y el Doctorado en Ciencias de Datos Aplicadas.</p>
           <p class="by">Universidad Nacional de Río Cuarto</p></div></div>
-        <div class="slot"><time>11:00</time><div><h3>Bloque 3: «De la institucionalización a la evidencia de impacto» <span class="tag">30 min</span></h3>
-          <p>La experiencia de Jesús María en un modelo de gestión basado en evidencia, fortalecido por la certificación What Works Cities y los estándares de Ciudad Líder de RIL, con casos en salud pública y gestión territorial.</p>
-          <p class="by">Municipalidad de Jesús María</p>
+        <div class="slot"><time>11:00</time><div><h3>Bloque 3 <span class="tag">30 min</span> <span class="tag">2 experiencias</span></h3>
+          <div class="talk"><h4>«De la institucionalización a la evidencia de impacto»</h4>
+            <p>La experiencia de Jesús María en un modelo de gestión basado en evidencia, fortalecido por la certificación What Works Cities y los estándares de Ciudad Líder de RIL, con casos en salud pública y gestión territorial.</p></div>
+          <div class="talk"><h4>«De lo analógico a lo autónomo: la transformación de Villa María»<small>Digitalización, IA y el futuro de la gestión pública</small></h4></div>
+          <p class="by">Municipalidades de Jesús María y Villa María</p>
           <ul class="speakers">
-            <li><strong>Marianela Piazzano</strong> · Secretaria de Coordinación de Gestión y Planificación Estratégica</li>
-            <li><strong>Marcelo Salcedo</strong> · Dirección de Innovación y Modernización</li>
-            <li><strong>Fabiana Adaro</strong> · Equipo Técnico de Innovación y Modernización</li>
+            <li><strong>Marianela Piazzano</strong> · Secretaria de Coordinación de Gestión y Planificación Estratégica, Jesús María</li>
+            <li><strong>Marcelo Salcedo</strong> · Dirección de Innovación y Modernización, Jesús María</li>
+            <li><strong>Fabiana Adaro</strong> · Equipo Técnico de Innovación y Modernización, Jesús María</li>
+            <li><strong>Martín Ruiz</strong> · Subsecretario de Innovación, Villa María</li>
           </ul></div></div>
-        <div class="slot"><time>11:30</time><div><h3>Bloque 4 <span class="tag">30 min</span> <span class="tag tag--pending">A confirmar</span></h3></div></div>
+        <div class="slot"><time>11:30</time><div><h3>Bloque 4: «Innovación en red: ecosistema tecnológico y gestión pública» <span class="tag">30 min</span> <span class="tag">Panel</span></h3>
+          <p>Panel con empresas del Clúster Tecnológico Río Cuarto y CIIAR Argentina (RIL).</p>
+          <p class="by">Clúster Tecnológico Río Cuarto · CIIAR Argentina (RIL)</p>
+          <ul class="speakers">
+            <li><strong>AyronOne</strong> · Clúster Tecnológico Río Cuarto</li>
+            <li><strong>Intedya</strong> · Clúster Tecnológico Río Cuarto</li>
+            <li><strong>Hernán Contreras</strong> · CIIAR Argentina (RIL)</li>
+            <li><strong>Wayclo</strong> · Moderación</li>
+          </ul></div></div>
         <div class="slot"><time>12:00</time><div><h3>Coffee break</h3><p>Pausa y espacio de encuentro entre participantes.</p></div></div>
         <div class="slot"><time>12:30</time><div><h3>Laboratorio de datos: «Datos e ideas para construir valor público» <span class="tag">120 min</span> <span class="tag">Taller participativo</span></h3>
           <p>Un taller en mesas de trabajo donde agentes municipales, universidades, sector productivo y organizaciones de la sociedad civil identifican necesidades de información, las contrastan con los datos que produce la Municipalidad de Río Cuarto y priorizan colectivamente una propuesta para una agenda de apertura y aprovechamiento de datos públicos.</p>
@@ -540,6 +556,7 @@
           <div class="logo-reel" role="group" aria-label="Municipios participantes">
             <img src="assets/logos/municipios/rio-cuarto.png" alt="Municipalidad de Río Cuarto" class="is-active">
             <img src="assets/logos/municipios/jesus-maria.png" alt="Municipalidad de Jesús María">
+            <img src="assets/logos/municipios/villa-maria.png" alt="Municipalidad de Villa María">
             <img src="assets/logos/municipios/lujan-de-cuyo.png" alt="Municipalidad de Luján de Cuyo">
           </div>
           <div class="logo-reel-dots"></div>
@@ -552,12 +569,16 @@
           <div class="logo-reel-dots"></div>
           <h3>Universidades</h3><p class="role">Academia</p><p>Investigación y evidencia para el diseño y la evaluación de políticas públicas.</p></div>
         <div class="card speaker">
-          <div class="logo-reel logo-reel--wide" role="group" aria-label="Clústeres participantes">
+          <div class="logo-reel logo-reel--wide" role="group" aria-label="Clústeres, empresas y redes participantes">
             <img src="assets/logos/clusteres/cluster-tec.png" alt="ClusterTec" class="is-active">
             <img src="assets/logos/clusteres/polo-cientifico-tecnologico.png" alt="Polo Científico Tecnológico Río Cuarto">
+            <img src="assets/logos/ecosistema/ayronone.png" alt="AyronOne">
+            <img src="assets/logos/ecosistema/intedya.png" alt="Intedya">
+            <img src="assets/logos/ecosistema/wayclo.png" alt="Wayclo">
+            <img src="assets/logos/ecosistema/ciiar-argentina.png" alt="CIIAR Argentina">
           </div>
           <div class="logo-reel-dots"></div>
-          <h3>Clústeres</h3><p class="role">Sector productivo</p><p>Articulación público-privada e innovación basada en datos.</p></div>
+          <h3>Ecosistema tecnológico</h3><p class="role">Clústeres, empresas y redes</p><p>Articulación público-privada e innovación basada en datos.</p></div>
       </div>
     </div>
   </section>
