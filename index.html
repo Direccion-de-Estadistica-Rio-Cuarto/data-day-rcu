@@ -352,6 +352,58 @@
     .final p { opacity: .9; font-size: 1.15rem; margin-bottom: 30px; }
     .final p.reg-note { font-size: .98rem; margin: 18px 0 0; }
 
+    /* ======================= TALLER PARTICIPATIVO ======================= */
+    /* El fondo es una imagen ilustrativa (--taller-img) bajo un velo azul que asegura la lectura del texto */
+    .taller {
+      --taller-img: url("assets/taller/fondo-taller.webp");
+      position: relative; isolation: isolate; overflow: hidden; color: #fff;
+      background: var(--navy) var(--taller-img) 70% center / cover no-repeat;
+    }
+    /* Velo más denso a la izquierda (texto) y más liviano a la derecha, donde se ve el banner colgado */
+    .taller::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(60% 80% at 85% 10%, rgba(199, 185, 244, .25), transparent 70%),
+        linear-gradient(100deg, rgba(8, 37, 71, .92) 0%, rgba(10, 48, 105, .8) 42%, rgba(13, 63, 138, .45) 72%, rgba(30, 111, 217, .3) 100%);
+    }
+    @media (max-width: 860px) {
+      .taller { background-position: 78% center; }
+      .taller::before { background: linear-gradient(180deg, rgba(8, 37, 71, .93) 0%, rgba(13, 63, 138, .85) 100%); }
+    }
+    .taller-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+    .taller .eyebrow { color: #9fc8ff; }
+    .taller h2 { font-size: clamp(2.1rem, 4.4vw, 3.1rem); font-weight: 600; margin: 10px 0 14px; letter-spacing: -.01em; }
+    .taller .lead { font-size: 1.25rem; line-height: 1.45; opacity: .95; }
+    .taller-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; padding: 0; list-style: none; }
+    .taller-chips li {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .95rem;
+      background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
+    }
+    .taller-chips svg { width: 17px; height: 17px; stroke: currentColor; flex: none; }
+    .taller-copy p + p { margin-top: 14px; }
+    .taller-copy p { opacity: .9; font-size: 1.05rem; }
+    .taller-steps { display: grid; gap: 14px; list-style: none; padding: 0; counter-reset: paso; }
+    .taller-steps li {
+      counter-increment: paso; display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center;
+      padding: 20px 22px; border-radius: var(--radius);
+      background: rgba(8, 37, 71, .5); border: 1px solid rgba(255, 255, 255, .22);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .taller-steps li::before {
+      content: counter(paso, decimal-leading-zero); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px;
+      font-family: "Panton", system-ui, sans-serif; font-weight: 700; font-size: 1.15rem;
+      background: linear-gradient(135deg, var(--blue), var(--lavender));
+    }
+    .taller-steps strong { display: block; font-weight: 600; font-size: 1.08rem; }
+    .taller-steps span { opacity: .82; font-size: .95rem; }
+    .taller-join {
+      margin-top: 22px; padding: 22px 24px; border-radius: var(--radius);
+      background: #fff; color: var(--text); box-shadow: 0 20px 50px rgba(8, 37, 71, .35);
+    }
+    .taller-join h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+    .taller-join p { color: var(--muted); margin-bottom: 16px; }
+    .taller-join .reg-note { margin: 12px 0 0; font-size: .9rem; }
+
     footer { background: var(--navy); color: rgba(255, 255, 255, .8); padding: 48px 0; }
     footer .container { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
     footer .partners { margin: 0; color: #fff; }
@@ -359,6 +411,8 @@
 
     @media (max-width: 860px) {
       .location { grid-template-columns: 1fr; }
+      .taller-grid { grid-template-columns: 1fr; gap: 36px; }
+      .taller .lead { font-size: 1.12rem; }
       .slot { grid-template-columns: 1fr; gap: 6px; }
       section { padding: 76px 0; }
       .partners { gap: 14px 24px; }
@@ -546,7 +600,7 @@
           </ul></div></div>
         <div class="slot"><time>12:00</time><div><h3>Coffee break</h3><p>Pausa y espacio de encuentro entre participantes.</p></div></div>
         <div class="slot"><time>12:30</time><div><h3>Laboratorio de datos: «Datos e ideas para construir valor público» <span class="tag">120 min</span> <span class="tag">Taller participativo</span></h3>
-          <p>Un taller en mesas de trabajo donde agentes municipales, universidades, sector productivo y organizaciones de la sociedad civil identifican necesidades de información, las contrastan con los datos que produce la Municipalidad de Río Cuarto y priorizan colectivamente una propuesta para una agenda de apertura y aprovechamiento de datos públicos.</p>
+          <p>Un taller en mesas de trabajo donde agentes municipales, universidades, sector productivo y organizaciones de la sociedad civil identifican necesidades de información, las contrastan con los datos que produce la Municipalidad de Río Cuarto y priorizan colectivamente una propuesta para una agenda de apertura y aprovechamiento de datos públicos. <a href="#taller">Conocé más sobre el taller</a>.</p>
           <p class="by">Universidad Provincial de Córdoba</p>
           <ul class="speakers">
             <li><strong>Dr. Julio Romero</strong> · Coordinación</li>
@@ -558,6 +612,36 @@
         <button class="agenda-arrow agenda-arrow--next" type="button" aria-label="Bloque siguiente" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
       <div class="agenda-dots" aria-label="Horarios de la agenda"></div>
+    </div>
+  </section>
+
+  <section id="taller" class="taller">
+    <div class="container taller-grid">
+      <div class="taller-copy">
+        <span class="eyebrow">Laboratorio de datos</span>
+        <h2>Taller participativo</h2>
+        <p class="lead">Para que seas parte de la construcción de valor público para la ciudad.</p>
+        <ul class="taller-chips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12:30 a 14:30 hs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Coordina la Universidad Provincial de Córdoba</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Mesas temáticas</li>
+        </ul>
+        <p>Está coordinado por la Universidad Provincial de Córdoba y se trabajará en mesas temáticas para identificar las necesidades de información sobre la ciudad, conocer los datos que produce el Municipio y compartir aquellos que generan otras instituciones y organizaciones.</p>
+        <p>La actividad busca avanzar en la construcción colaborativa de un <strong>repositorio único de datos de Río Cuarto</strong>, que integre y ponga en valor la información disponible para ampliar el conocimiento sobre la ciudad y fortalecer la toma de decisiones.</p>
+      </div>
+      <div>
+        <ol class="taller-steps" aria-label="Qué se hace en las mesas temáticas">
+          <li><div><strong>Identificar</strong><span>las necesidades de información sobre la ciudad.</span></div></li>
+          <li><div><strong>Conocer</strong><span>los datos que produce el Municipio.</span></div></li>
+          <li><div><strong>Compartir</strong><span>los datos que generan otras instituciones y organizaciones.</span></div></li>
+        </ol>
+        <div class="taller-join">
+          <h3>¿Cómo participo?</h3>
+          <p>Al momento de la inscripción, seleccioná la mesa temática correspondiente al tema de tu interés.</p>
+          <a class="btn btn-primary luma-btn" data-luma-action="checkout">Reservar mi lugar</a>
+          <p class="reg-note">Inscripciones hasta el martes 1 de diciembre a las 00:00</p>
+        </div>
+      </div>
     </div>
   </section>
 
