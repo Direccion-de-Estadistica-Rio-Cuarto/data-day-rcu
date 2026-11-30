@@ -258,6 +258,9 @@
     .agenda-arrow svg { width: 22px; height: 22px; stroke: currentColor; }
     .agenda-arrow--prev { left: calc(50% - var(--card-w) / 2 - 24px); }
     .agenda-arrow--next { right: calc(50% - var(--card-w) / 2 - 24px); }
+    .agenda-download { display: flex; justify-content: center; margin-top: 28px; }
+    .agenda-download .btn { color: var(--blue); gap: 10px; }
+    .agenda-download svg { width: 18px; height: 18px; stroke: currentColor; flex: none; }
     .agenda-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; max-width: 880px; margin: 6px auto 0; }
     .agenda-dots:empty { display: none; }
     .agenda-dots button {
@@ -658,6 +661,9 @@
         <button class="agenda-arrow agenda-arrow--next" type="button" aria-label="Bloque siguiente" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
       <div class="agenda-dots" aria-label="Horarios de la agenda"></div>
+      <div class="agenda-download">
+        <a class="btn btn-ghost" href="assets/agenda/agenda-gestionar-con-datos.pdf" download="Agenda Gestionar con Datos.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Descargar agenda (PDF)</a>
+      </div>
     </div>
   </section>
 
