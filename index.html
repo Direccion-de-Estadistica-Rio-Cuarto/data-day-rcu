@@ -398,6 +398,9 @@
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .95rem;
       background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
     }
+    /* Chip con texto largo: ocupa el ancho y usa esquinas suaves, porque ocupa varias líneas */
+    .taller-chips li.is-long { flex-basis: 100%; align-items: flex-start; border-radius: 14px; padding: 10px 16px; line-height: 1.4; }
+    .taller-chips li.is-long svg { margin-top: 2px; }
     .taller-chips svg { width: 17px; height: 17px; stroke: currentColor; flex: none; }
     .taller-copy p + p { margin-top: 14px; }
     .taller-copy p { opacity: .9; font-size: 1.05rem; }
@@ -613,7 +616,7 @@
         <div class="slot"><time>10:35</time><div><h3>Palabras del Intendente y del Ministro <span class="tag">15 min</span></h3>
           <ul class="speakers">
             <li><strong>Guillermo De Rivas</strong> · Intendente del Gobierno de Río Cuarto</li>
-            <li><strong>Manuel Calvo</strong> · Ministro</li>
+            <li><strong>Manuel Calvo</strong> · Ministro Jefe de Gabinete de la Provincia de Córdoba</li>
           </ul></div></div>
         <div class="slot is-wide"><time>10:50</time><div><h3>Bloque 5 <span class="tag">75 min</span> <span class="tag">4 experiencias</span></h3>
           <div class="talks">
@@ -666,10 +669,10 @@
         <p class="lead">Para que seas parte de la construcción de valor público para la ciudad.</p>
         <ul class="taller-chips">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12:30 a 14:30 hs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Coordina la Universidad Provincial de Córdoba</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Mesas temáticas</li>
+          <li class="is-long"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Coordina la Universidad Provincial de Córdoba en colaboración con la Dirección General de Estadísticas y Censos del Gobierno de la Provincia de Córdoba</li>
         </ul>
-        <p>Está coordinado por la Universidad Provincial de Córdoba y se trabajará en mesas temáticas para identificar las necesidades de información sobre la ciudad, conocer los datos que produce el Municipio y compartir aquellos que generan otras instituciones y organizaciones.</p>
+        <p>Está coordinado por la Universidad Provincial de Córdoba, en colaboración con la Dirección General de Estadísticas y Censos del Gobierno de la Provincia de Córdoba, y se trabajará en mesas temáticas para identificar las necesidades de información sobre la ciudad, conocer los datos que produce el Municipio y compartir aquellos que generan otras instituciones y organizaciones.</p>
         <p>La actividad busca avanzar en la construcción colaborativa de un <strong>repositorio único de datos de Río Cuarto</strong>, que integre y ponga en valor la información disponible para ampliar el conocimiento sobre la ciudad y fortalecer la toma de decisiones.</p>
       </div>
       <div>
